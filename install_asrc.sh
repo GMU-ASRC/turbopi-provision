@@ -54,7 +54,7 @@ clean_repos() {
     try_sudo rm -rf $HOME/.git
     try_sudo rm -f $HOME/.gitmodules
 
-    # try_sudo rm -rf $HOME/hiwonder_common
+    # try_sudo rm -rf $HOME/turboswarmlib
     # try_sudo rm -rf $HOME/caspyan
     # try_sudo rm -rf $HOME/boot
 }
