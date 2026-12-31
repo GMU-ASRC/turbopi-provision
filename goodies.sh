@@ -225,7 +225,7 @@ goodies_aliases() {
     fish -c "set -U VIRTUAL_ENV_DISABLE_PROMPT 1"
     if [ -f /turbopy/core/scripts/add_fish_aliases.sh ]; then
         echo "adding fish turbopy aliases for services i.e. stop, batt"
-        sudo -s source /turbopy/core/scripts/add_fish_aliases.sh $U
+        do_sudo bash /turbopy/core/scripts/add_fish_aliases.sh $U
     fi
     # set fish as default shell
     echo Attempting to set fish as default shell
