@@ -4,6 +4,46 @@ source ./common.sh
 assert_not_root
 parse_common_args "$@"
 
+TURBOCORE_BRANCH=${TURBOCORE_BRANCH:-'main'}
+RASADAPTER_BRANCH=${RASADAPTER_BRANCH:-'main'}
+
+parse_turbopy_args() {
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --turbocore-branch)
+                shift
+                TURBOCORE_BRANCH="$1"
+                shift
+                ;;
+            --turbocore-branch=*)
+                TURBOCORE_BRANCH="${1#*=}"
+                shift
+                ;;
+            --rasadapter-branch)
+                shift
+                RASADAPTER_BRANCH="$1"
+                shift
+                ;;
+            --rasadapter-branch=*)
+                RASADAPTER_BRANCH="${1#*=}"
+                shift
+                ;;
+            -h|--help)
+                usage
+                exit 0
+                ;;
+            *)
+                _ASRC_remaining_args+=("$1")
+                shift
+                ;;
+        esac
+    done
+}
+
+_remaining_args_temp=("${_ASRC_remaining_args[@]}")
+_ASRC_remaining_args=()
+parse_turbopy_args "${_remaining_args_temp[@]}"
+
 sudo_nopasswd() {
     assert_nz "${_ASRC_PUSER}" "_ASRC_PUSER"
     if [ ! -f /etc/sudoers.d/020_"${_ASRC_PUSER}" ]; then
@@ -101,8 +141,13 @@ install_turbopy() {
 
     echo Cloning turbopi-driver to /turbopy/rasadapter
     git clone https://github.com/GMU-ASRC/turbopi-driver.git /turbopy/rasadapter
+    echo Switching to the $RASADAPTER_BRANCH branch
+    git -C /turbopy/rasadapter switch $RASADAPTER_BRANCH --force
+
     echo Cloning turbopi-coreservices to /turbopy/core
     git clone https://github.com/GMU-ASRC/turbopi-coreservices.git /turbopy/core
+    echo Switching to the $TURBOCORE_BRANCH branch
+    git -C /turbopy/core switch $TURBOCORE_BRANCH --force
 
     echo Activating CORE virtual environment
     source /turbopy/.venv/bin/activate
