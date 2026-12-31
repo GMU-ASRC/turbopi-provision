@@ -433,6 +433,8 @@ interactive_rename() {
 }
 
 main() {
+    local -  # confine bash flags to within this function
+    set +e  # temporarily disable errtrace flag
     local hostname=$(cat /etc/hostname)
     echo "Checking if hostname $hostname is default or of parsable format..."
     if [ "${_ASRC_PROMPT_DEFAULT_NAME}" -eq "0" ] && ! is_default_hostname ; then
