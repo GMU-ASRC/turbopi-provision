@@ -206,10 +206,12 @@ goodies_aliases() {
 
     fish -c "fish_add_path $H/.local/bin"
 
+    echo "checking for oh-my-fish (OMF)"
     if [ ! -d "$H/.local/share/omf" ]; then
         echo "Installing oh-my-fish"
         curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install \
-        | fish -C "set -gx NONINTERACTIVE 1"  # avoid trap at end of install script
+        | fish -c "source - --noninteractive --yes"  # avoid trap at end of install script
+        # | fish -C "set -gx NONINTERACTIVE 1"  # avoid trap at end of install script
     else
         echo "oh-my-fish already installed"
     fi
@@ -226,6 +228,7 @@ goodies_aliases() {
         sudo -s source /turbopy/core/scripts/add_fish_aliases.sh $U
     fi
     # set fish as default shell
+    echo Attempting to set fish as default shell
     if grep -qF -- "/usr/bin/fish" /etc/shells ; then
         do_sudo chsh -s /usr/bin/fish $U
         echo "fish shell set as default shell"
