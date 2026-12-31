@@ -204,7 +204,7 @@ goodies_aliases() {
     fish -c "alias --save lls 'ls -lah --sort=size'"
     fish -c "alias --save llt 'ls -lah --sort=time'"
 
-    fish -c "fish_add_path $H/.local/bin"
+    fish -c "fish_add_path $H/.local/bin" || true
 
     echo "checking for oh-my-fish (OMF)"
     if [ ! -d "$H/.local/share/omf" ]; then
